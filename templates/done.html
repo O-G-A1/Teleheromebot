@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Verification Completed</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background-color: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      max-width: 400px;
+      width: 100%;
+    }
+
+    .logo {
+      width: 48px;
+      margin-bottom: 20px;
+    }
+
+    .animation {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 20px;
+    }
+
+    h2 {
+      color: #28a745;
+      font-size: 22px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    p {
+      color: #666;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram Logo" class="logo">
+    
+    <div id="lottie-checkmark" class="animation"></div>
+    
+    <h2>VERIFICATION COMPLETED</h2>
+    <p>Confirm your new login attempt when prompt on-app</p>
+  </div>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>Telegram.WebApp.ready();</script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.0/lottie.min.js"></script>
+  <script>
+    lottie.loadAnimation({
+      container: document.getElementById('lottie-checkmark'),
+      renderer: 'svg',
+      loop: false,
+      autoplay: true,
+      path: 'https://assets10.lottiefiles.com/packages/lf20_jbrw3hcz.json'
+    });
+
+    // Auto-close after 5 seconds
+    setTimeout(() => {
+      if (Telegram.WebApp) {
+        Telegram.WebApp.close();
+      } else {
+        window.close();
+      }
+    }, 5000);
+  </script>
+</body>
+</html>

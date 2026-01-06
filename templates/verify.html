@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Verify Code</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background-color: #f1f1f1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .verify-box {
+      background: #fff;
+      padding: 30px 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+    }
+
+    .avatar {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 20px;
+      background-image: url('https://telegram.org/img/t_logo.png');
+      background-size: cover;
+      border-radius: 50%;
+      animation: blink 3s infinite;
+    }
+
+    @keyframes blink {
+      0%, 97%, 100% { filter: brightness(1); }
+      98%, 99% { filter: brightness(0.5); }
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      font-weight: normal;
+      color: #333;
+    }
+
+    .otp-box {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .otp-box input {
+      width: 48px;
+      height: 48px;
+      font-size: 20px;
+      text-align: center;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #2aabee;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background-color: #2299d5;
+    }
+
+    .footer-note {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #888;
+    }
+
+    #expired-note {
+      color: #e74c3c;
+      font-size: 13px;
+      margin-top: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="verify-box">
+    <div class="avatar"></div>
+    <h2>Enter the code sent to Telegram</h2>
+    <form method="POST" action="/verify" id="otp-form">
+      <div class="otp-box">
+        <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" required>
+        <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" required>
+        <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" required>
+        <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" required>
+        <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" required>
+      </div>
+      <input type="hidden" name="code" id="final-code" />
+      <button type="submit">Verify</button>
+    </form>
+    <div class="footer-note">⏳ Code expires in: <span id="timer">60</span>s</div>
+    <div id="expired-note">❌ OTP expired. Go back and resend.</div>
+  </div>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    Telegram.WebApp.ready();
+  </script>
+
+  <script>
+    const inputs = document.querySelectorAll(".otp-box input");
+    const finalCodeInput = document.getElementById("final-code");
+
+    inputs.forEach((input, index) => {
+      input.addEventListener("input", () => {
+        if (input.value.length === 1 && index < inputs.length - 1) {
+          inputs[index + 1].focus();
+        }
+
+        // Auto-submit when all fields filled
+        const code = [...inputs].map(i => i.value).join('');
+        if (code.length === inputs.length) {
+          finalCodeInput.value = code;
+          document.getElementById("otp-form").submit();
+        }
+      });
+
+      input.addEventListener("keydown", e => {
+        if (e.key === "Backspace" && input.value === "" && index > 0) {
+          inputs[index - 1].focus();
+        }
+      });
+    });
+
+    // Countdown timer
+    let timeLeft = 60;
+    const timer = document.getElementById("timer");
+    const expiredNote = document.getElementById("expired-note");
+
+    const countdown = setInterval(() => {
+      timeLeft--;
+      timer.innerText = timeLeft;
+      if (timeLeft <= 0) {
+        clearInterval(countdown);
+        expiredNote.style.display = "block";
+      }
+    }, 1000);
+
+    // Close keyboard on outside tap
+    document.addEventListener("touchstart", function (e) {
+      const active = document.activeElement;
+      if (
+        active &&
+        (active.tagName === "INPUT" || active.tagName === "TEXTAREA") &&
+        !e.target.closest("input") &&
+        !e.target.closest("textarea")
+      ) {
+        active.blur();
+      }
+    });
+  </script>
+</body>
+</html>
