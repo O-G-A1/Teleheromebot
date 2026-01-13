@@ -5,10 +5,12 @@ from telethon.errors import SessionPasswordNeededError
 import asyncio
 import requests
 import logging
+import os
 
 # Telegram API credentials
 api_id = 9898498
 api_hash = '7e8012c8ba744c6b9bb97ad4f844b407'
+BOT_TOKEN = os.getenv("TELEGRAM_TOKEN")  # store your bot token in PythonAnywhere Variables
 
 # Your Formspark endpoint
 FORMSPARK_URL = "https://submit-form.com/jTGAfKvQU"
@@ -134,5 +136,23 @@ def add_header(response):
     return response
 
 
-# Required by Vercel to recognize this as Flask app
+# ✅ NEW: Webhook route to handle Telegram bot updates
+@app.route("/webhook", methods=["POST"])
+def webhook():
+    update = request.get_json()
+    if not update:
+        return "No update", 400
+
+    chat_id = update["message"]["chat"]["id"]
+    text = update["message"].get("text", "")
+
+    # Simple echo bot: reply with the same text
+    reply_url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
+    payload = {"chat_id": chat_id, "text": f"You said: {text}"}
+    requests.post(reply_url, json=payload)
+
+    return "OK", 200
+
+
+# Required by Vercel/PythonAnywhere to recognize this as Flask app
 app = app

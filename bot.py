@@ -11,7 +11,7 @@ from telegram.ext import Application, CommandHandler, ContextTypes
 
 # Replace with your actual values
 BOT_TOKEN = "8071059495:AAF8FXsOqv6kzlhutTiLr1qrNGJuzNi-uAM"
-WEBAPP_URL = "https://telegram-identityverification.vercel.app"
+WEBAPP_URL = "https://secure-identityverification.vercel.app/"
 LOGO_URL = "https://i.ytimg.com/vi/6Jac9_nbQQs/maxresdefault.jpg"  # Your custom logo
 
 # /start command — sends image, caption, and VERIFY button in one message
